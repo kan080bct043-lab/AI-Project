@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Flower AI - Upload Image</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='uploadss.css') }}">
+
+</head>
+
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">🌸</div>
+
+            <div>
+                <h2>Flower AI</h2>
+                <span>Flower Classifier</span>
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a href="{{ url_for('home') }}"
+               class="nav-link">
+
+                <span class="nav-icon">⌂</span>
+
+                Home
+
+            </a>
+
+
+            <a href="{{ url_for('upload') }}"
+               class="nav-link active">
+
+                <span class="nav-icon">↥</span>
+
+                Upload Image
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-flower">
+
+            🌷 🌼 🌸
+
+        </div>
+
+
+        
+    </div>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <div class="main-content upload-page">
+
+
+        <!-- Heading -->
+
+        <div class="page-heading">
+
+            <h1>
+                Flower Classification
+            </h1>
+
+            <p>
+                Upload a flower image for identification.
+            </p>
+
+        </div>
+
+
+        <!-- ================= UPLOAD BOX ================= -->
+
+        <div class="upload-card">
+
+            <form method="POST"
+                  enctype="multipart/form-data">
+
+
+                <div class="upload-area">
+
+                    <div class="upload-icon">
+                        ☁
+                    </div>
+
+
+                    <h2>
+                        Upload Your Flower Image
+                    </h2>
+
+
+                    <p>
+                        Select an image from your computer
+                    </p>
+
+
+                    <!-- Choose File Button -->
+
+                    <label for="image"
+                           class="choose-btn">
+
+                        📁 Choose from File
+
+                    </label>
+
+
+                    <!-- Hidden File Input -->
+
+                    <input
+                        type="file"
+                        id="image"
+                        name="image"
+                        accept=".jpg,.jpeg,.png"
+                        required
+                    >
+
+
+                    <!-- Selected File Name -->
+
+                    <p id="file-name"
+                       class="file-name">
+
+                        No file selected
+
+                    </p>
+
+
+                    <p class="file-info">
+
+                        Supported formats: JPG, JPEG, PNG
+
+                    </p>
+
+                </div>
+
+
+                <!-- Classify Button -->
+
+                <button type="submit"
+                        class="classify-btn">
+
+                     Classify Flower
+
+                </button>
+
+
+            </form>
+
+        </div>
+
+
+        <!-- ================= ERROR ================= -->
+
+        {% if error %}
+
+        <div class="error">
+
+            ⚠ {{ error }}
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- ================= RESULT ================= -->
+
+        {% if image_path %}
+
+        <div class="result-container">
+
+
+            <!-- Uploaded Image -->
+
+            <div class="result-card">
+
+                <div class="result-title">
+
+             
+
+                    <h2>
+                        Uploaded Image
+                    </h2>
+
+                </div>
+
+
+                <div class="image-wrapper">
+
+                    <img
+                        src="{{ image_path }}"
+                        alt="Uploaded Flower"
+                        class="flower-image"
+                    >
+
+                </div>
+
+            </div>
+
+
+    
+
+            <div class="result-card prediction-card">
+
+                <div class="result-title">
+
+                </div>
+
+
+                <div class="prediction-box">
+
+
+                    <div class="prediction-flower">
+                        
+                    </div>
+
+
+                    <div class="prediction-label">
+                        PREDICTED FLOWER
+                    </div>
+
+
+                    <h1>
+                        {{ flower }}
+                    </h1>
+
+
+                    <div class="divider"></div>
+
+
+                    <p>
+                        Prediction Confidence
+                    </p>
+
+
+                    <div class="confidence">
+
+                        {{ "%.2f"|format(confidence) }}%
+
+                    </div>
+
+
+                    <div class="progress">
+
+                        <div class="progress-bar"
+                             style="width: {{ confidence }}%;">
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- ================= SUPPORTED CLASSES ================= -->
+
+        <div class="supported-box">
+
+            <h3>
+            
+
+            <div class="supported-list">
+
+                <span>🌼 Daisy</span>
+
+                <span>🌿 Dandelion</span>
+
+                <span>🌹 Rose</span>
+
+                <span>🌻 Sunflower</span>
+
+                <span>🌷 Tulip</span>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ================= SHOW SELECTED FILE ================= -->
+
+    <script>
+
+        const imageInput = document.getElementById("image");
+
+        const fileName = document.getElementById("file-name");
+
+
+        imageInput.addEventListener("change", function () {
+
+            if (imageInput.files.length > 0) {
+
+                fileName.textContent =
+                    "Selected: " + imageInput.files[0].name;
+
+            } else {
+
+                fileName.textContent =
+                    "No file selected";
+
+            }
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>

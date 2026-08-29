@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Flower AI - Home</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='home.css') }}">
+
+</head>
+
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">🌸</div>
+
+            <div>
+                <h2>Flower Recognition</h2>
+                <span> Flower Classifier</span>
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a href="{{ url_for('home') }}"
+               class="nav-link active">
+
+                <span class="nav-icon">⌂</span>
+
+                Home
+
+            </a>
+
+
+            <a href="{{ url_for('upload') }}"
+               class="nav-link">
+
+                <span class="nav-icon">↥</span>
+
+                Upload Image
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-flower">
+
+            🌷 🌼 🌸
+
+        </div>
+
+
+        
+    </div>
+           
+        <!-- About -->
+
+        <section class="about" id="about">
+
+            <div class="section-heading">
+
+                <span>ABOUT THE SYSTEM</span>
+
+                <h2>
+                     Flower Recognition
+                </h2>
+
+                <p>
+                     flower classification system .
+                </p>
+
+            </div>
+
+
+            <div class="flower-list">
+
+                <div class="flower-item">
+                    🌼
+                    <span>Daisy</span>
+                </div>
+
+                <div class="flower-item">
+                    🌻
+                    <span>Sunflower</span>
+                </div>
+
+                <div class="flower-item">
+                    🌹
+                    <span>Rose</span>
+                </div>
+
+                <div class="flower-item">
+                    🌷
+                    <span>Tulip</span>
+                </div>
+
+                <div class="flower-item">
+                    🌿
+                    <span>Dandelion</span>
+                </div>
+
+            </div>
+
+        </section>
+
+       
+    </div>
+
+</body>
+
+</html>
